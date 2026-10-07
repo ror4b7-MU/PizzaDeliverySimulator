@@ -10,3 +10,10 @@ random powerups (speed) (idk)
 coins?
 
 this is very simple and probably will not be the most fun but its whatever!
+
+
+
+how we can delegate work between the three of us
+Student A: Player manager (movement and input) and pizza box spawning
+Student B: World map (city with big streets)
+Student C: Game manager (points) with delivery spot script
