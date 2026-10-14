@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 818681302333266607}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.7589502, y: 0.5899401, z: -1.7899998}
-  m_LocalScale: {x: 0.1469343, y: 0.2616539, z: 2.2479}
+  m_LocalPosition: {x: -1.7589502, y: 0.781, z: -1.7899998}
+  m_LocalScale: {x: 0.1469343, y: 0.66247475, z: 2.2479}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
@@ -266,6 +266,7 @@ Transform:
   - {fileID: 894594887076501812}
   - {fileID: 5812241037082495169}
   - {fileID: 5794897357344762318}
+  - {fileID: 3925057802577291251}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &7648999435411763559
@@ -363,8 +364,8 @@ Transform:
   m_GameObject: {fileID: 1993506309195719569}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5340495, y: 0.59994006, z: -1.7899998}
-  m_LocalScale: {x: 0.1469343, y: 0.2616539, z: 2.2479}
+  m_LocalPosition: {x: 0.5340495, y: 0.793, z: -1.7899998}
+  m_LocalScale: {x: 0.1469343, y: 0.66247475, z: 2.2479}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
@@ -447,6 +448,55 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &3922794108479456921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3925057802577291251}
+  - component: {fileID: 4557498861024618849}
+  m_Layer: 0
+  m_Name: PizzaAttractor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3925057802577291251
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3922794108479456921}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.612, y: 0.612, z: -1.77}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3443944986849367226}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4557498861024618849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3922794108479456921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a9738d58f8cde04eb913faae9d18978, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PizzaAttractor
+  dropHeight: 3
+  pullStrength: 8
+  rotateSpeed: 10
+  settleRadius: 0.3
+  maxMagnetTime: 2
 --- !u!1 &4139305749676089085
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,8 +753,8 @@ Transform:
   m_GameObject: {fileID: 5134436030737639385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.61, y: 0.569, z: -2.8509998}
-  m_LocalScale: {x: 2.439671, y: 0.30229586, z: 0.14946507}
+  m_LocalPosition: {x: -0.61, y: 0.81186, z: -2.851}
+  m_LocalScale: {x: 2.439671, y: 0.7653751, z: 0.14946507}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
@@ -1155,8 +1205,8 @@ Transform:
   m_GameObject: {fileID: 8818288585074074502}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.61, y: 0.569, z: -0.7389997}
-  m_LocalScale: {x: 2.439671, y: 0.30229586, z: 0.14946507}
+  m_LocalPosition: {x: -0.61, y: 0.81186, z: -0.739}
+  m_LocalScale: {x: 2.439671, y: 0.7653751, z: 0.14946507}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
