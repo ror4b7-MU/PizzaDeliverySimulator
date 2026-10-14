@@ -155,4 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PizzaBox
   groundTag: 
   killHeight: -10
+  turnCarry: 0.557
+  gripFriction: 0.5
   player: {fileID: 0}
+  attractor: {fileID: 0}
