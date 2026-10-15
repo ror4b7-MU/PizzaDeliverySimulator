@@ -6,20 +6,14 @@ public class HazardZone : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("DeliveryObject"))
-        {
-            Debug.Log("Delivery Failed!");
+        Debug.Log("Goal touched by: " + other.name);
+        if (!gameManager.isPlaying) return;
 
-            gameManager.LoseAttempt();
+        PizzaBox pizza = other.GetComponentInParent<PizzaBox>();
+        if (pizza == null) return;
 
-            DeliveryObject delivery =
-                 other.GetComponent<DeliveryObject>();
-
-            if (delivery != null &&
-                 gameManager.isPlaying)
-            {
-                delivery.ResetDelivery();
-            }
-        }
+        Debug.Log("Delivery Failed!");
+        gameManager.LoseAttempt();
+        pizza.Drop();
     }
 }

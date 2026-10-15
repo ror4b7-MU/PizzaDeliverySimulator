@@ -123,6 +123,7 @@ public class PizzaBox : MonoBehaviour
         finished = true;
         OnPizzaDropped?.Invoke();
         Destroy(gameObject);
+        Debug.Log("Pizza dropped");
     }
  
     /// <summary>Call this from the delivery spot when the pizza arrives.</summary>

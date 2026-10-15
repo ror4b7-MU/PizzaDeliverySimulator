@@ -6,19 +6,14 @@ public class DeliveryZone : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("DeliveryObject"))
-        {
-            Debug.Log("Successful Delivery!");
+        Debug.Log("Goal touched by: " + other.name);
+        if (!gameManager.isPlaying) return;
 
-            gameManager.AddScore();
+        PizzaBox pizza = other.GetComponentInParent<PizzaBox>();
+        if (pizza == null) return;
 
-            DeliveryObject delivery =
-                 other.GetComponent<DeliveryObject>();
-
-            if (delivery != null)
-            {
-                delivery.ResetDelivery();
-            }
-        }
+        Debug.Log("Successful Delivery!");
+        gameManager.AddScore();
+        pizza.Deliver();
     }
 }

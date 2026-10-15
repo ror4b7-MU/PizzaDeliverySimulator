@@ -6,6 +6,7 @@ TagManager:
   tags:
   - DeliveryObject
   - GameManager
+  - PizzaPickup
   layers:
   - Default
   - TransparentFX

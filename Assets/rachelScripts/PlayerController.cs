@@ -19,6 +19,8 @@ public class PlayerController : MonoBehaviour
     public float deceleration = 25f;      // how fast we slow down with no input
     public float brakeForce = 40f;        // how fast Space stops us
     public float turnSpeed = 120f;        // degrees per second
+
+    public GameManager gameManager;
  
     [Header("Style")]
     [Tooltip("ON = truck (can only turn while moving). OFF = robot box (can spin in place).")]
@@ -45,15 +47,25 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         ReadInput();
- 
+
+        if (gameManager != null && !gameManager.isPlaying)
+        {
+            throttleInput = 0f;
+            steerInput = 0f;
+            braking = true;
+        }
+
         // Count down any active speed boost
         if (boostTimer > 0f)
         {
             boostTimer -= Time.deltaTime;
             if (boostTimer <= 0f) speedMultiplier = 1f;
         }
+
+
     }
- 
+
+
     void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime;
