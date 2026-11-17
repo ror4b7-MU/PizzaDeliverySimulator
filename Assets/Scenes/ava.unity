@@ -3190,6 +3190,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 2958946946085923933, guid: 5dd27c9e3cdbc5c478bd21888cd9d6ae, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2958946946085923933, guid: 5dd27c9e3cdbc5c478bd21888cd9d6ae, type: 3}
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 847171694}
@@ -4890,7 +4894,7 @@ GameObject:
   - component: {fileID: 1474098112}
   - component: {fileID: 1474098111}
   - component: {fileID: 1474098114}
-  - component: {fileID: 1474098115}
+  - component: {fileID: 1474098116}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5016,7 +5020,7 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &1474098115
+--- !u!114 &1474098116
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5025,17 +5029,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 1474098110}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26cadf53786d6634f9cdfe24ccfe12ab, type: 3}
+  m_Script: {fileID: 11500000, guid: 60baa745c35fba143b62d7423b8f1d25, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TopDownCamera
+  m_EditorClassIdentifier: Assembly-CSharp::ChaseCamera
   target: {fileID: 1401122959}
-  height: 25
-  smoothTime: 0.15
-  rotateWithPlayer: 0
-  rotationSmoothing: 5
+  distance: 16
+  height: 12
+  smoothTime: 0.12
+  lookAheadDistance: 12
+  lookHeight: 1
+  rotationSmoothing: 6
   zoomWithSpeed: 1
-  extraHeightAtTopSpeed: 10
-  speedForMaxZoom: 15
+  extraDistanceAtTopSpeed: 4
+  extraHeightAtTopSpeed: 1.5
+  extraLookAheadAtTopSpeed: 10
+  speedForMaxZoom: 25
 --- !u!1001 &1499528008
 PrefabInstance:
   m_ObjectHideFlags: 0
