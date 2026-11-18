@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 818681302333266607}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.7589502, y: 0.781, z: -1.7899998}
-  m_LocalScale: {x: 0.1469343, y: 0.66247475, z: 2.2479}
+  m_LocalPosition: {x: -1.682, y: 0.714, z: -1.7899998}
+  m_LocalScale: {x: 0.3, y: 0.75, z: 2.2479}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
@@ -335,8 +335,17 @@ MonoBehaviour:
   deceleration: 25
   brakeForce: 40
   turnSpeed: 120
-  hasPizza: 0
+  gameManager: {fileID: 0}
   carSteering: 1
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundSnapDistance: 0.4
+  maxSlopeAngle: 50
+  normalSmoothing: 20
+  maxClimbSpeed: 5
+  groundStickSpeed: 1.5
+  maxDepenetrationSpeed: 2
 --- !u!1 &1993506309195719569
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,8 +374,8 @@ Transform:
   m_GameObject: {fileID: 1993506309195719569}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.5340495, y: 0.793, z: -1.7899998}
-  m_LocalScale: {x: 0.1469343, y: 0.66247475, z: 2.2479}
+  m_LocalPosition: {x: 0.46, y: 0.718, z: -1.7899998}
+  m_LocalScale: {x: 0.3, y: 0.75, z: 2.2479}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
@@ -754,8 +763,8 @@ Transform:
   m_GameObject: {fileID: 5134436030737639385}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.61, y: 0.81186, z: -2.851}
-  m_LocalScale: {x: 2.439671, y: 0.7653751, z: 0.14946507}
+  m_LocalPosition: {x: -0.61, y: 0.714, z: -2.851}
+  m_LocalScale: {x: 2.439671, y: 0.75, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
@@ -1206,8 +1215,8 @@ Transform:
   m_GameObject: {fileID: 8818288585074074502}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.61, y: 0.81186, z: -0.739}
-  m_LocalScale: {x: 2.439671, y: 0.7653751, z: 0.14946507}
+  m_LocalPosition: {x: -0.61, y: 0.717, z: -0.739}
+  m_LocalScale: {x: 2.439671, y: 0.75, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3443944986849367226}
