@@ -228,6 +228,13 @@ public class PlayerController : MonoBehaviour
         boostTimer = duration;
     }
 
+    /// <summary>Instantly adds forward speed (e.g. a boost pad). Capped at the current boosted top speed.</summary>
+    public void AddInstantSpeed(float amount)
+    {
+        float top = maxSpeed * speedMultiplier;
+        currentSpeed = Mathf.Min(Mathf.Max(currentSpeed, 0f) + amount, top);
+    }
+
     /// <summary>Current speed, handy for UI or for checking if the player is stopped.</summary>
     public float CurrentSpeed => currentSpeed;
 
