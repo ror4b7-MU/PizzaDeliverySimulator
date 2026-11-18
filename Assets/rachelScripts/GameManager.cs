@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public TMP_Text DeliveriesText;
     public TMP_Text AttemptsText;
     public TMP_Text StatusText;
+    public TMP_Text NextText;
 
     private int currentScore = 0;
     private int currentAttempts;
@@ -103,6 +104,8 @@ public class GameManager : MonoBehaviour
         AttemptsText.text =
              "Lives: " +
              currentAttempts;
+
+        NextText.text = "Next Delivery: " + CurrentTarget;
     }
 
     void WinGame()
