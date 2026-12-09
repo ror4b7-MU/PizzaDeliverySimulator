@@ -4454,6 +4454,7 @@ MonoBehaviour:
   AttemptsText: {fileID: 1595607616}
   StatusText: {fileID: 631616817}
   isPlaying: 1
+  goalZones: []
 --- !u!4 &847171695
 Transform:
   m_ObjectHideFlags: 0
@@ -8031,6 +8032,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 893221610}
     m_Modifications:
+    - target: {fileID: 7403917695520013605, guid: 9e7280d5e34184239966f48cfe7539ab, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 68e6044892f604ce0a3fba5a213d9a29, type: 2}
     - target: {fileID: 8571708220608677450, guid: 9e7280d5e34184239966f48cfe7539ab, type: 3}
       propertyPath: m_LocalPosition.x
       value: -68.2
