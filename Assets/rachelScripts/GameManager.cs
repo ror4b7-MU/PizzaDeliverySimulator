@@ -13,6 +13,10 @@ public class GameManager : MonoBehaviour
     public TMP_Text StatusText;
     public TMP_Text NextText;
 
+    public TMP_Text TimerText;
+
+    public float GameTimer = 180.0f;
+
     public Color labelColor = new Color(0.8f, 0.8f, 0.85f);
     public Color highlightColor = new Color(1f, 0.8f, 0.2f);      
     public Color lifeColor = new Color(1f, 0.3f, 0.35f);        
@@ -54,6 +58,24 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+        void Update()
+    {
+        if (!isPlaying) return;
+
+        GameTimer -= Time.deltaTime;
+
+        if (GameTimer <= 0f)
+        {
+            GameTimer = 0f;
+            UpdateTimerDisplay();
+            LoseGame();
+            return;
+        }
+
+        UpdateTimerDisplay();
+    }
+
+
     void Shuffle(List<DeliveryZone> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
@@ -63,6 +85,16 @@ public class GameManager : MonoBehaviour
             list[i] = list[j];
             list[j] = temp;
         }
+    }
+
+
+    void UpdateTimerDisplay()
+    {
+        int totalSeconds = Mathf.CeilToInt(GameTimer);
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+
+        TimerText.text = $"{minutes}:{seconds:00}";
     }
 
     public bool TryDeliver(DeliveryZone zone)
@@ -146,6 +178,9 @@ public class GameManager : MonoBehaviour
     void WinGame()
     {
         isPlaying = false;
+        DeliveriesText.text = "";
+        AttemptsText.text = "";
+        NextText.text = "";
         StartCoroutine(ShowStatus("YOU WIN!", winColor));
 
     }
@@ -153,6 +188,9 @@ public class GameManager : MonoBehaviour
     void LoseGame()
     {
         isPlaying = false;
+        DeliveriesText.text = "";
+        AttemptsText.text = "";
+        NextText.text = "";
         StartCoroutine(ShowStatus("GAME OVER", loseColor));
     }
 
