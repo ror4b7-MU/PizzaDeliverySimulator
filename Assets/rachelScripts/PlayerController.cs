@@ -24,8 +24,6 @@ public class PlayerController : MonoBehaviour
     public float brakeForce = 40f;        // how fast Space stops us
     public float turnSpeed = 120f;        // degrees per second
 
-    public GameManager gameManager;
-
     [Header("Style")]
     [Tooltip("ON = truck (can only turn while moving). OFF = robot box (can spin in place).")]
     public bool carSteering = true;
@@ -49,6 +47,8 @@ public class PlayerController : MonoBehaviour
     // Powerups (call ApplySpeedBoost from a powerup script)
     private float speedMultiplier = 1f;
     private float boostTimer = 0f;
+
+    public GameManager gameManager;
 
     private Rigidbody rb;
     private Collider col;
@@ -81,7 +81,7 @@ public class PlayerController : MonoBehaviour
     {
         ReadInput();
 
-        if (gameManager != null && !gameManager.isPlaying)
+        if (!gameManager.isPlaying)
         {
             throttleInput = 0f;
             steerInput = 0f;
