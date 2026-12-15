@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -12,6 +14,11 @@ public class GameManager : MonoBehaviour
     public TMP_Text AttemptsText;
     public TMP_Text StatusText;
     public TMP_Text NextText;
+
+    public GameObject pausePanel;
+    public GameObject endPanel;
+
+    public GameObject hudRoot; 
 
     public TMP_Text TimerText;
 
@@ -32,6 +39,8 @@ public class GameManager : MonoBehaviour
 
     public bool isPlaying = true;
 
+     private bool isPaused = false;
+
     public DeliveryZone[] goalZones;
 
     private List<DeliveryZone> deliveryOrder = new List<DeliveryZone>();
@@ -45,6 +54,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         currentAttempts = startingAttempts;
+        Cursor.visible = false;
 
         targetScore = goalZones.Length;
 
@@ -53,6 +63,10 @@ public class GameManager : MonoBehaviour
 
         foreach (DeliveryZone zone in deliveryOrder)
             Debug.Log("Order: " + zone.name);
+        
+        Time.timeScale = 1f;          // in case we arrived here from a paused state
+        pausePanel.SetActive(false);
+        endPanel.SetActive(false);
 
         StatusText.text = "";
         UpdateUI();
@@ -62,13 +76,21 @@ public class GameManager : MonoBehaviour
     {
         if (!isPlaying) return;
 
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            if (isPaused) Resume();
+            else Pause();
+        }
+
+        if (isPaused) return;
+
         GameTimer -= Time.deltaTime;
 
         if (GameTimer <= 0f)
         {
             GameTimer = 0f;
             UpdateTimerDisplay();
-            LoseGame();
+            LoseGame("TIME'S UP!");
             return;
         }
 
@@ -86,7 +108,21 @@ public class GameManager : MonoBehaviour
             list[j] = temp;
         }
     }
+    public void Pause()
+    {
+        isPaused = true;
+        Cursor.visible = true;
+        Time.timeScale = 0f;
+        pausePanel.SetActive(true);
+    }
 
+    public void Resume()
+    {
+        Cursor.visible = false;
+        isPaused = false;
+        Time.timeScale = 1f;
+        pausePanel.SetActive(false);
+    }
 
     void UpdateTimerDisplay()
     {
@@ -178,20 +214,34 @@ public class GameManager : MonoBehaviour
     void WinGame()
     {
         isPlaying = false;
-        DeliveriesText.text = "";
-        AttemptsText.text = "";
-        NextText.text = "";
+        Time.timeScale = 0f;
+        hudRoot.SetActive(false);
+        Cursor.visible = true;
         StartCoroutine(ShowStatus("YOU WIN!", winColor));
+        endPanel.SetActive(true);
 
     }
 
-    void LoseGame()
+    void LoseGame(string message = "GAME OVER")
     {
         isPlaying = false;
-        DeliveriesText.text = "";
-        AttemptsText.text = "";
-        NextText.text = "";
-        StartCoroutine(ShowStatus("GAME OVER", loseColor));
+        Time.timeScale = 0f;
+        hudRoot.SetActive(false);
+        Cursor.visible = true;
+        StartCoroutine(ShowStatus(message, loseColor));
+        endPanel.SetActive(true);
+    }
+
+        public void PlayAgain()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void QuitToTitle()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("TitleScreen");   // must match your title scene's name
     }
 
     IEnumerator ShowStatus(string message, Color color)

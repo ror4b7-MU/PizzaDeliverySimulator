@@ -332,10 +332,9 @@ MonoBehaviour:
   maxSpeed: 15
   maxReverseSpeed: 6
   acceleration: 20
-  deceleration: 25
+  deceleration: 30
   brakeForce: 40
   turnSpeed: 120
-  gameManager: {fileID: 0}
   carSteering: 1
   groundMask:
     serializedVersion: 2
@@ -346,6 +345,7 @@ MonoBehaviour:
   maxClimbSpeed: 5
   groundStickSpeed: 1.5
   maxDepenetrationSpeed: 2
+  gameManager: {fileID: 0}
 --- !u!1 &1993506309195719569
 GameObject:
   m_ObjectHideFlags: 0
